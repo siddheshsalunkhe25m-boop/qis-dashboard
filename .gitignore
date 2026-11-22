@@ -1,0 +1,12 @@
+qis.db
+qis.db.part
+qis_partial.db
+test_qis.db
+*.bak
+captures/
+exports/
+ai_logs/
+dashboard/actions.json
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml

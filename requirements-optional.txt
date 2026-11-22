@@ -1,0 +1,4 @@
+# optional extras: parquet export, validation charts, Yahoo prices
+pyarrow>=14
+matplotlib>=3.8
+yfinance>=0.2
