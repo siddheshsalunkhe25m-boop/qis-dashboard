@@ -22,7 +22,7 @@ def _secrets_to_env():
     """Hosted deployments keep the API key (and an optional app password) in Streamlit secrets.
     Copy them into environment variables so the rest of the code reads one place."""
     try:
-        for k in ("ANTHROPIC_API_KEY", "QIS_AI_MODEL", "QIS_APP_PASSWORD"):
+        for k in ("ANTHROPIC_API_KEY", "QIS_AI_MODEL", "QIS_APP_PASSWORD", "QIS_REQUIRE_PASSWORD"):
             if not os.environ.get(k) and k in st.secrets:
                 os.environ[k] = str(st.secrets[k])
     except Exception:  # noqa: BLE001 – no secrets file locally is normal
@@ -38,9 +38,12 @@ st.set_page_config(page_title="Quality Inflection Screen", page_icon="◆", layo
 
 
 def _password_gate():
-    """Optional: if QIS_APP_PASSWORD is set (hosted copy), ask for it once per browser session.
+    """Optional password screen. OFF by default (the owner chose an open link).
+    To switch it back on, add both secrets: QIS_REQUIRE_PASSWORD = "true" and QIS_APP_PASSWORD = "...".
     Protects the Anthropic key from being spent by anyone who finds the public link."""
     import hmac
+    if os.environ.get("QIS_REQUIRE_PASSWORD", "").strip().lower() not in ("1", "true", "yes"):
+        return
     pw = os.environ.get("QIS_APP_PASSWORD", "")
     if not pw or st.session_state.get("_auth"):
         return

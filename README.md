@@ -221,7 +221,9 @@ In the app's **Settings › Secrets** add:
 
 ```toml
 ANTHROPIC_API_KEY = "your-key"          # optional – enables AI-written text
-QIS_APP_PASSWORD = "choose-a-password"  # recommended – stops strangers spending your API credit
+# optional password screen (off unless both lines are present):
+# QIS_REQUIRE_PASSWORD = "true"
+# QIS_APP_PASSWORD = "choose-a-password"
 ```
 
 Hosted storage is temporary: saved actions and the AI log reset when the app restarts or sleeps, so download
